@@ -15,7 +15,19 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
+  
+final List<String> _titles = const [
+    'Newsfeed',
+    'Notifications',
+    'Profile',
+    'Menu',
+  ];
 
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(

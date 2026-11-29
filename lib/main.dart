@@ -12,21 +12,50 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: const Size(412, 715),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: (_, child) {
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: "Facebook Replication",
-          initialRoute: "/home",
-          routes: {
-            "/newsfeed": (context) => const NewsfeedScreen(),
-            "/home": (context) => const HomeScreen(),
-          },
-         );
-      },
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFF3DDD6),
+        elevation: 0,
+        title: Text(
+          _titles[_selectedIndex],
+          style: TextStyle(
+            color: const Color(0xFF4A2545),
+            fontSize: 22.sp,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+      body: _screens[_selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        // Fixes invisible white icons when using 3+ items
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: const Color(0xFFF3DDD6),
+        selectedItemColor: const Color(0xFF4A2545),
+        unselectedItemColor: const Color(0xFF4A2545).withOpacity(0.45),
+        showSelectedLabels: false,
+        showUnselectedLabels: false,
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
+        // Enhancement 3: Added more BottomNavigationBarItems
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.notifications),
+            label: 'Notifications',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.people),
+            label: 'Friends',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+        ],
+      ),
     );
   }
 }
