@@ -1,9 +1,7 @@
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:garcia_mobprog/constants.dart';
 import 'package:garcia_mobprog/screens/newsfeed_screen.dart';
 import 'package:garcia_mobprog/screens/notification_screen.dart';
-import 'package:garcia_mobprog/widgets/custom_text.dart';
-import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -14,64 +12,63 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
-  final PageController _pageController = PageController();
-  
-final List<String> _titles = const [
-    'Newsfeed',
+  final List<String> _titles = const [
+    'Fishbowk',
     'Notifications',
+    'Friends',
     'Profile',
-    'Menu',
   ];
 
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
+  final List<Widget> _screens = const [
+    NewsfeedScreen(),
+    NotificationScreen(),
+    Center(child: Text('Friends')),
+    Center(child: Text('Profile')),
+  ];
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
   }
+
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Scaffold(
       appBar: AppBar(
-        shadowColor: fbTextColorWhite,
-        elevation: 2,
-        title: CustomText(
-          text: 'Facebook',
-          fontSize: ScreenUtil().setSp(20),
-          color: fbPrimary,
-          fontFamily: 'Klavika',
-          fontWeight: FontWeight(700),
+        backgroundColor: colorScheme.surface,
+        elevation: 0,
+        title: Text(
+          _titles[_selectedIndex],
+          style: TextStyle(
+            color: colorScheme.primary,
+            fontSize: 22.sp,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
-      body: PageView(
-        controller: _pageController,
-        children: const <Widget>[NewsfeedScreen(), NotificationScreen()],
-        onPageChanged: (page) {
-          setState(() {
-            _selectedIndex = page;
-          });
-        },
-      ),
+      body: _screens[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
-        showUnselectedLabels: false,
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: colorScheme.surface,
+        selectedItemColor: colorScheme.primary,
+        unselectedItemColor: colorScheme.secondary.withValues(alpha: 0.6),
         showSelectedLabels: false,
-        onTap: _onTappedBar,
+        showUnselectedLabels: false,
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Friends'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
-        selectedItemColor: fbPrimary,
-        currentIndex: _selectedIndex,
       ),
     );
-  }
-
-  void _onTappedBar(int value) {
-    setState(() {
-      _selectedIndex = value;
-    });
-    _pageController.jumpToPage(value);
   }
 }

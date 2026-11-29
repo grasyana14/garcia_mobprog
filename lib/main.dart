@@ -12,50 +12,39 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFF3DDD6),
-        elevation: 0,
-        title: Text(
-          _titles[_selectedIndex],
-          style: TextStyle(
-            color: const Color(0xFF4A2545),
-            fontSize: 22.sp,
-            fontWeight: FontWeight.bold,
-          ),
+    const Color brandPurple = Color(0xFF6A1B9A);
+
+    return ScreenUtilInit(
+      designSize: const Size(412, 715),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (_, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: "Fishbowk",
+          theme: ThemeData(
+            primaryColor: brandPurple,
+            scaffoldBackgroundColor: Colors.white,
+          useMaterial3: true,
+            colorScheme: const ColorScheme(
+              brightness: Brightness.light,
+              primary: Color(0xFF522C5D),
+              onPrimary: Color(0xFFFFE3D8),
+              secondary: Color(0xFF845162),
+              onSecondary: Color(0xFFFFE3D8),
+              error: Colors.redAccent,
+              onError: Colors.white,
+              surface: Color(0xFFFFE3D8),
+              onSurface: Color(0xFF150016),
+            ),
         ),
-      ),
-      body: _screens[_selectedIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        // Fixes invisible white icons when using 3+ items
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: const Color(0xFFF3DDD6),
-        selectedItemColor: const Color(0xFF4A2545),
-        unselectedItemColor: const Color(0xFF4A2545).withOpacity(0.45),
-        showSelectedLabels: false,
-        showUnselectedLabels: false,
-        currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
-        // Enhancement 3: Added more BottomNavigationBarItems
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
-            label: 'Notifications',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.people),
-            label: 'Friends',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
-        ],
-      ),
+          initialRoute: "/home",
+          routes: {
+            "/newsfeed": (context) => const NewsfeedScreen(),
+            "/home": (context) => const HomeScreen(),
+          },
+        );
+      },
     );
   }
 }
