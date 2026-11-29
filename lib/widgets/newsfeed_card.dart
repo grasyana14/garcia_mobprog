@@ -42,7 +42,13 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Icon(Icons.person),
+                CircleAvatar(
+                  radius: ScreenUtil().setSp(16),
+                  backgroundImage:
+                      hasprofileImage == true && profileImage != null
+                      ? AssetImage(profileImage)
+                      : null,
+                ),
                 SizedBox(width: screenUtilWidth),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,10 +108,14 @@ class NewsfeedCard extends StatelessWidget {
                     color: fbDarkPrimary,
                   ),
                 ),
-                CustomText(
-                  text: 'Comment',
-                  fontSize: ScreenUtil().setSp(12),
-                  color: fbDarkPrimary,
+                TextButton.icon(
+                  onPressed: () {},
+                  icon: Icon(Icons.comment, color: fbDarkPrimary),
+                  label: CustomText(
+                    text: 'Comment',
+                    fontSize: ScreenUtil().setSp(12),
+                    color: fbDarkPrimary,
+                  ),
                 ),
                 TextButton.icon(
                   onPressed: () {},
