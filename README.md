@@ -1,14 +1,11 @@
 # garcia_mobprog
-Lab Activity 1A: File Structuring | Design Pattern
+Lab Activity 2A: List Widgets
 
-To integrate images into `newsfeed_card.dart` and render them dynamically depending on whether a post has an image, I updated the `NewsfeedCard` widget constructor and `build` method as follows:
+### Managing Posts and Notifications Efficiently
+- **Reusable Widgets:** Used `NewsfeedCard` and `NotificationWidget` to avoid repeating UI code, passing dynamic parameters (`userName`, `date`, `numOfLikes`, `hasImage`, `name`, `post`, and `description`) for each item.
+- **Scrollable Lists & Dynamic Navigation:** Rendered posts using `ListView` and notifications via `ListView.builder` with a `NotificationItem` model, while `HomeScreen` tracks `_selectedIndex` to update both the active screen and `AppBar` title dynamically.
 
-1. **Dynamic Parameters (`hasImage` and `postImage`):**  
-   I added `postImage` (`final String? postImage;`) alongside `hasImage` (`final bool? hasImage;`) in `NewsfeedCard` so each post instantiated in `NewsfeedScreen` can pass its own image asset path (e.g., `'assets/images/post1.jpg'`).
-
-2. **Conditional Rendering with `Image` and `AssetImage`:**  
-   Inside the `Column` of `newsfeed_card.dart`, I used a ternary condition:
-   ```dart
-   hasImage == true
-       ? Image(image: AssetImage(postImage!))
-       : SizedBox.shrink(),
+### Challenges and Solutions
+- **Invisible Bottom Navigation Icons:** Adding a 4th `BottomNavigationBarItem` caused unselected icons to blend into the light background. Fixed by setting `type: BottomNavigationBarType.fixed` and defining `selectedItemColor` and `unselectedItemColor`.
+- **Right-Edge Text Overflow:** Long notification texts overflowed horizontally inside `NotificationWidget`. Resolved by wrapping the text `Column` in `Expanded` so strings wrap cleanly.
+- **Unsaved State / Build Errors:** Unsaved edits across files caused entry-point errors and outdated previews. Resolved by saving all files (`Ctrl + K S`) and running a hot restart (`R`).
