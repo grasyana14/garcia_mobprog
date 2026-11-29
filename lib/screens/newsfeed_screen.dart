@@ -142,11 +142,7 @@ class NewsfeedScreen extends StatelessWidget {
           numOfLikes: 53400,
           hasImage: true,
           hasprofileImage: true,
-<<<<<<< HEAD
           postImage: 'assets/images/post3.jpg',
-=======
-          postImage: 'assets/images/prof6.jpg',
->>>>>>> 848c6ecd28341b14c971224c7a8000b7dbd11a5c
           profileImage: 'assets/images/prof4.jpg',
         ),
         NewsfeedCard(
@@ -198,16 +194,9 @@ class NewsfeedScreen extends StatelessWidget {
               'Groupmates na "seen" lang sa GC hanggang 11:58 PM ng deadline. Solid!',
           date: 'Yesterday at 4:30 PM',
           numOfLikes: 67800,
-<<<<<<< HEAD
           hasImage: false,
           hasprofileImage: true,
           profileImage: 'assets/images/prof2.jpg',
-=======
-          hasImage: true,
-          hasprofileImage: true,
-          postImage: 'assets/images/post3.jpg',
-          profileImage: 'assets/images/prof4.jpg',
->>>>>>> 848c6ecd28341b14c971224c7a8000b7dbd11a5c
         ),
         NewsfeedCard(
           userName: 'Pepito Manaloto',

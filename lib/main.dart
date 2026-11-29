@@ -21,12 +21,11 @@ class MainApp extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-<<<<<<< HEAD
           title: "Fishbowk",
           theme: ThemeData(
             primaryColor: brandPurple,
             scaffoldBackgroundColor: Colors.white,
-          useMaterial3: true,
+            useMaterial3: true,
             colorScheme: const ColorScheme(
               brightness: Brightness.light,
               primary: Color(0xFF522C5D),
@@ -38,10 +37,7 @@ class MainApp extends StatelessWidget {
               surface: Color(0xFFFFE3D8),
               onSurface: Color(0xFF150016),
             ),
-        ),
-=======
-          title: "Facebook",
->>>>>>> 848c6ecd28341b14c971224c7a8000b7dbd11a5c
+          ),
           initialRoute: "/home",
           routes: {
             "/newsfeed": (context) => const NewsfeedScreen(),
