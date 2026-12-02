@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:garcia_mobprog/screens/newsfeed_screen.dart';
 import 'package:garcia_mobprog/screens/notification_screen.dart';
+import 'package:garcia_mobprog/screens/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,15 +16,13 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<String> _titles = const [
     'Fishbowk',
     'Notifications',
-    'Friends',
-    'Profile',
+    'Grace Garcia',
   ];
 
   final List<Widget> _screens = const [
     NewsfeedScreen(),
     NotificationScreen(),
-    Center(child: Text('Friends')),
-    Center(child: Text('Profile')),
+    ProfileScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -65,8 +64,10 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Friends'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Grace Garcia',
+          ),
         ],
       ),
     );

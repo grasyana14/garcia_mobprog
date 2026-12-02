@@ -8,19 +8,38 @@ class NotificationWidget extends StatelessWidget {
     required this.name,
     required this.post,
     required this.description,
+    this.profileImage,
   });
 
   final String name;
   final String post;
   final String description;
+  final String? profileImage;
+
+  ImageProvider? _resolveImage(String? path) {
+    if (path == null || path.trim().isEmpty) return null;
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      return NetworkImage(path);
+    }
+    return AssetImage(path);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final avatarProvider = _resolveImage(profileImage);
+
     return Container(
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          const Icon(Icons.person),
+          CircleAvatar(
+            radius: ScreenUtil().setSp(18),
+            backgroundImage: avatarProvider,
+            onBackgroundImageError: avatarProvider != null ? (_, _) {} : null,
+            child: avatarProvider == null
+                ? const Icon(Icons.person, size: 20)
+                : null,
+          ),
           SizedBox(width: ScreenUtil().setSp(10)),
           Expanded(
             child: Column(

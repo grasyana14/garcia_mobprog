@@ -20,12 +20,12 @@ class NewsfeedScreen extends StatelessWidget {
         ),
         NewsfeedCard(
           userName: 'Tonio Ortiz',
-          postContent: 'I am Iron Man. #GeniusBillionairePlayboyPhilanthropist',
+          postContent: 'pHoer mAh BIBIl4bs',
           date: 'December 1, 2023',
           numOfLikes: 3000,
           hasImage: true,
           hasprofileImage: true,
-          postImage: 'assets/images/prof2.jpg',
+          postImage: 'https://picsum.photos/seed/ironman_feed/600/350',
           profileImage: 'assets/images/post1.jpg',
         ),
         NewsfeedCard(
@@ -36,7 +36,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: true,
           hasprofileImage: true,
           postImage: 'assets/images/prof3.jpg',
-          profileImage: 'assets/images/post2.jpg',
+          profileImage: '',
         ),
         NewsfeedCard(
           userName: 'Israel Esteban',
@@ -46,17 +46,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: true,
           hasprofileImage: true,
           postImage: 'assets/images/prof4.jpg',
-          profileImage: 'assets/images/post3.jpg',
-        ),
-        NewsfeedCard(
-          userName: 'Tanya Ortiz',
-          postContent: 'Tara lets, tara tara tara LEts',
-          date: 'December 1, 2023',
-          numOfLikes: 548546,
-          hasImage: true,
-          hasprofileImage: true,
-          postImage: 'assets/images/prof3.jpg',
-          profileImage: 'assets/images/post2.jpg',
+          profileImage: 'https://picsum.photos/seed/israel_avatar/150',
         ),
         NewsfeedCard(
           userName: 'Cardo Dalisay',
@@ -219,6 +209,17 @@ class NewsfeedScreen extends StatelessWidget {
           hasprofileImage: true,
           postImage: 'assets/images/post4.jpg',
           profileImage: 'assets/images/prof4.jpg',
+        ),
+        NewsfeedCard(
+          userName: 'Fishbowk Updates',
+          postContent:
+              'All enhancements and 20 posts/notifications are live in Fishbowk!',
+          date: 'Just now',
+          numOfLikes: 4200,
+          hasImage: true,
+          hasprofileImage: true,
+          postImage: 'https://picsum.photos/seed/fishbowk_done/600/350',
+          profileImage: 'assets/images/IDPhoto.jpg',
         ),
       ],
     );
