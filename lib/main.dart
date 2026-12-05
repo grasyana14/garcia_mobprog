@@ -43,16 +43,7 @@ class MainApp extends StatelessWidget {
             "/newsfeed": (context) => const NewsfeedScreen(),
             "/home": (context) => const HomeScreen(),
           },
-          builder: (context, child) {
-            return Container(
-              color: Colors.grey[200],
-              alignment: Alignment.center,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 430),
-                child: child ?? const SizedBox.shrink(),
-              ),
-            );
-          },
+          home: child ?? const HomeScreen(),
         );
       },
     );

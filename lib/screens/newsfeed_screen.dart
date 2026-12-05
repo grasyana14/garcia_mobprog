@@ -1,4 +1,4 @@
-import 'package:garcia_mobprog/widgets/newsfeed_card.dart';
+import 'package:garcia_mobprog/widgets/post_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 class NewsfeedScreen extends StatelessWidget {
@@ -7,8 +7,8 @@ class NewsfeedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      children: [
-        NewsfeedCard(
+      children: const [
+        PostCard(
           userName: 'Acey Garcia',
           postContent: 'I can do this all day! #AvengersAssemble',
           date: '2 hours ago',
@@ -18,7 +18,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/prof1.jpg',
           profileImage: 'assets/images/profile1.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Tonio Ortiz',
           postContent: 'pHoer mAh BIBIl4bs',
           date: 'December 1, 2023',
@@ -28,7 +28,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'https://picsum.photos/seed/ironman_feed/600/350',
           profileImage: 'assets/images/post1.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Tanya Ortiz',
           postContent: 'Tara lets, tara tara tara LEts',
           date: 'December 1, 2023',
@@ -38,7 +38,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/prof3.jpg',
           profileImage: '',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Israel Esteban',
           postContent: 'Ghosto Khoet! #Ghostbusters',
           date: '5 hours ago',
@@ -48,7 +48,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/prof4.jpg',
           profileImage: 'https://picsum.photos/seed/israel_avatar/150',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Cardo Dalisay',
           postContent:
               'Sampung season na, buhay pa rin ako. Walang makakapigil!',
@@ -59,7 +59,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post1.jpg',
           profileImage: 'assets/images/prof1.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Aling Myrna',
           postContent:
               'Nag-grocery lang naman ako ng asin, bakit naka-cart na yung buong aisle?!',
@@ -70,7 +70,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post2.jpg',
           profileImage: 'assets/images/prof2.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Boy Tapang',
           postContent:
               'Akala ko kaya ko, hindi pala. Lord, paki-skip na lang po yung Monday.',
@@ -81,7 +81,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post3.jpg',
           profileImage: 'assets/images/prof4.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Marites Dela Cruz',
           postContent:
               'Hindi naman sa nakikialam ako, pero sabi ng kapitbahay natin...',
@@ -92,7 +92,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post4.jpg',
           profileImage: 'assets/images/prof5.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Junjun Magsaysay',
           postContent:
               'Sabi ko "5 minutes na lang," pagmulat ko bukas na pala. #PetsaDePeligro',
@@ -103,7 +103,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post5.jpg',
           profileImage: 'assets/images/prof5.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Mang Kanor',
           postContent: 'Mainit na kape sa tanghaling tapat kasi matapang tayo.',
           date: '4 hours ago',
@@ -113,7 +113,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/prof2.jpg',
           profileImage: 'assets/images/prof3.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Nena Dimagiba',
           postContent:
               'Yung "OTW na ako" pero kakaligo mo pa lang. Classic Pinoy time.',
@@ -124,7 +124,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post2.jpg',
           profileImage: 'assets/images/prof4.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Kuya Kim',
           postContent:
               'Ang buhay ay weather-weather lang—ngayon may sahod, bukas wala na.',
@@ -135,7 +135,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post3.jpg',
           profileImage: 'assets/images/prof4.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Bebang Batumbakal',
           postContent:
               'Add to cart lang nang add to cart, bahala na si Batman sa checkout.',
@@ -146,7 +146,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post3.jpg',
           profileImage: 'assets/images/prof2.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Totoy Bibo',
           postContent:
               'Pag tinanong ng prof kung may tanong: *tumango kahit walang naintindihan*',
@@ -157,7 +157,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post4.jpg',
           profileImage: 'assets/images/prof3.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Aling Vicky',
           postContent: 'Inaano ka ba?! Nag-scroll lang naman ako sa newsfeed!',
           date: 'Yesterday at 10:15 PM',
@@ -167,7 +167,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post1.jpg',
           profileImage: 'assets/images/prof4.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Dodong Macapagal',
           postContent:
               'Pancit Canton sa hatinggabi: isa kulang, dalawa sobra. Bakit ganun?',
@@ -178,7 +178,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post2.jpg',
           profileImage: 'assets/images/prof1.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Inday Badiday',
           postContent:
               'Groupmates na "seen" lang sa GC hanggang 11:58 PM ng deadline. Solid!',
@@ -188,7 +188,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasprofileImage: true,
           profileImage: 'assets/images/prof2.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Pepito Manaloto',
           postContent:
               'Hindi lahat ng mayaman masaya... pero mas okay nang umiyak sa aircon.',
@@ -199,7 +199,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post3.jpg',
           profileImage: 'assets/images/prof3.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Bonggang Bongbong',
           postContent:
               'Dasurv ko to after mag-compile nang walang red lines sa Flutter!',
@@ -210,7 +210,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/post4.jpg',
           profileImage: 'assets/images/prof4.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Fishbowk Updates',
           postContent:
               'All enhancements and 20 posts/notifications are live in Fishbowk!',

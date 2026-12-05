@@ -1,7 +1,7 @@
-import 'package:garcia_mobprog/screens/detail_screen.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:garcia_mobprog/screens/detail_screen.dart';
 import 'package:garcia_mobprog/widgets/custom_text.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomInfo extends StatelessWidget {
   const CustomInfo({
@@ -15,7 +15,7 @@ class CustomInfo extends StatelessWidget {
     this.numOfLikes = 0,
     this.atProfiles = false,
     this.imageUrl = '',
-    required this.hasImage,
+    this.hasImage = false,
   });
 
   final String name;
@@ -30,32 +30,51 @@ class CustomInfo extends StatelessWidget {
   final bool atProfiles;
   final String imageUrl;
 
+  ImageProvider? _resolveImage(String? path) {
+    final trimmed = path?.trim();
+    if (trimmed == null || trimmed.isEmpty) return null;
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+      return NetworkImage(trimmed);
+    }
+    return AssetImage(trimmed);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(ScreenUtil().setSp(15)),
-      child: InkWell(
-        onTap: () {
-          (atProfiles)
-              ? print('Navigating to profile of $name')
-              : Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => DetailScreen(
-                      userName: name,
-                      postContent: post,
-                      date: date,
-                      numOfLikes: numOfLikes,
-                      imageUrl: imageUrl,
-                      profileImageUrl: avatarImage ?? '',
-                    ),
-                  ),
-                );
-          // Handle tap event
-        },
+    final avatarProvider = _resolveImage(avatarImage);
+    final effectiveImageUrl = hasImage ? imageUrl.trim() : '';
+
+    return InkWell(
+      onTap: () {
+        if (atProfiles) {
+          debugPrint('Navigating to profile of $name');
+        } else {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => DetailScreen(
+                userName: name,
+                postContent: post,
+                date: date,
+                numOfLikes: numOfLikes,
+                imageUrl: effectiveImageUrl,
+                profileImageUrl: (avatarImage ?? '').trim(),
+              ),
+            ),
+          );
+        }
+      },
+      child: Padding(
+        padding: EdgeInsets.all(ScreenUtil().setSp(15)),
         child: Row(
           children: [
-            const Icon(Icons.person),
+            CircleAvatar(
+              radius: ScreenUtil().setSp(18),
+              backgroundColor: Colors.grey[200],
+              backgroundImage: avatarProvider,
+              onBackgroundImageError: avatarProvider != null ? (_, _) {} : null,
+              child: avatarProvider == null ? icon : null,
+            ),
             SizedBox(width: ScreenUtil().setSp(10)),
             Expanded(
               child: Column(

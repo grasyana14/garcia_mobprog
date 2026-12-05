@@ -1,10 +1,10 @@
-import 'package:garcia_mobprog/constants.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:garcia_mobprog/constants.dart';
 import 'package:garcia_mobprog/widgets/custom_button.dart';
 import 'package:garcia_mobprog/widgets/custom_info.dart';
 import 'package:garcia_mobprog/widgets/custom_text.dart';
 import 'package:garcia_mobprog/widgets/post_card.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -28,10 +28,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 clipBehavior: Clip.none,
                 children: [
                   Container(
-                    height: 200,
+                    height: ScreenUtil().setHeight(165),
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: Colors.grey[300],
+                      color: const Color(0xFF522C5D),
                       image: const DecorationImage(
                         image: AssetImage('assets/images/purple_cat.png'),
                         fit: BoxFit.cover,
@@ -39,26 +39,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   Positioned(
-                    bottom: -50,
-                    left: ScreenUtil().setWidth(20),
+                    bottom: -ScreenUtil().setSp(42),
+                    left: ScreenUtil().setWidth(18),
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
                         CircleAvatar(
-                          radius: ScreenUtil().setWidth(50),
-                          backgroundImage: const AssetImage(
-                            'assets/images/IDPhoto.jpg',
+                          radius: ScreenUtil().setSp(44),
+                          backgroundColor: Colors.white,
+                          child: CircleAvatar(
+                            radius: ScreenUtil().setSp(41),
+                            backgroundColor: Colors.grey[200],
+                            backgroundImage: const AssetImage(
+                              'assets/images/IDPhoto.jpg',
+                            ),
+                            onBackgroundImageError: (_, _) {},
                           ),
                         ),
                         Positioned(
                           bottom: 0,
                           right: 0,
                           child: CircleAvatar(
-                            radius: 15,
+                            radius: ScreenUtil().setSp(13),
                             backgroundColor: Colors.grey[300],
-                            child: const Icon(
+                            child: Icon(
                               Icons.camera_alt,
-                              size: 16,
+                              size: ScreenUtil().setSp(14),
                               color: Colors.black,
                             ),
                           ),
@@ -68,74 +74,78 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ],
               ),
-              SizedBox(height: ScreenUtil().setHeight(55)),
+              SizedBox(height: ScreenUtil().setHeight(48)),
               Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: ScreenUtil().setWidth(20),
+                  horizontal: ScreenUtil().setWidth(18),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
                       text: 'Grace Garcia',
-                      fontSize: ScreenUtil().setSp(15),
+                      fontSize: ScreenUtil().setSp(16),
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
                     ),
-                    SizedBox(height: ScreenUtil().setHeight(10)),
-                    Row(
-                      children: [
-                        CustomText(
-                          text: '10k',
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(10)),
-                        CustomText(
-                          text: 'Followers',
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.grey,
-                          fontWeight: FontWeight.w100,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(5)),
-                        Icon(
-                          Icons.circle,
-                          size: ScreenUtil().setSp(5),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(5)),
-                        CustomText(
-                          text: '900',
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(10)),
-                        CustomText(
-                          text: 'Following',
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.grey,
-                          fontWeight: FontWeight.w100,
-                        ),
-                      ],
+                    SizedBox(height: ScreenUtil().setHeight(6)),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Row(
+                        children: [
+                          CustomText(
+                            text: '10k',
+                            fontSize: ScreenUtil().setSp(13),
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          SizedBox(width: ScreenUtil().setWidth(5)),
+                          CustomText(
+                            text: 'Followers',
+                            fontSize: ScreenUtil().setSp(13),
+                            color: Colors.grey,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          SizedBox(width: ScreenUtil().setWidth(6)),
+                          Icon(
+                            Icons.circle,
+                            size: ScreenUtil().setSp(5),
+                            color: Colors.grey,
+                          ),
+                          SizedBox(width: ScreenUtil().setWidth(6)),
+                          CustomText(
+                            text: '900',
+                            fontSize: ScreenUtil().setSp(13),
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          SizedBox(width: ScreenUtil().setWidth(5)),
+                          CustomText(
+                            text: 'Following',
+                            fontSize: ScreenUtil().setSp(13),
+                            color: Colors.grey,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ],
+                      ),
                     ),
                     SizedBox(height: ScreenUtil().setHeight(10)),
                     Row(
                       children: [
-                        CustomButton(
-                          buttonName: "Follow",
-                          onPressed: () {
-                            // Handle follow button press
-                          },
+                        Expanded(
+                          child: CustomButton(
+                            buttonName: "Follow",
+                            onPressed: () {},
+                          ),
                         ),
                         SizedBox(width: ScreenUtil().setWidth(10)),
-                        CustomButton(
-                          buttonName: "Message",
-                          onPressed: () {
-                            // Handle message button press
-                          },
-                          buttonType: 'outlined',
+                        Expanded(
+                          child: CustomButton(
+                            buttonName: "Message",
+                            onPressed: () {},
+                            buttonType: 'outlined',
+                          ),
                         ),
                       ],
                     ),
@@ -149,28 +159,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Tab(
                     child: CustomText(
                       text: 'Posts',
-                      fontSize: ScreenUtil().setSp(15),
+                      fontSize: ScreenUtil().setSp(14),
                       color: Colors.black,
                     ),
                   ),
                   Tab(
                     child: CustomText(
                       text: 'About',
-                      fontSize: ScreenUtil().setSp(15),
+                      fontSize: ScreenUtil().setSp(14),
                       color: Colors.black,
                     ),
                   ),
                   Tab(
                     child: CustomText(
                       text: 'Photos',
-                      fontSize: ScreenUtil().setSp(15),
+                      fontSize: ScreenUtil().setSp(14),
                       color: Colors.black,
                     ),
                   ),
                 ],
               ),
               SizedBox(
-                height: ScreenUtil().setHeight(1200),
+                height: ScreenUtil().setHeight(1450),
                 child: TabBarView(children: [_posts(), _about(), _photos()]),
               ),
             ],
